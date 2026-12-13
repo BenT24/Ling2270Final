@@ -1,0 +1,46 @@
+# ---- Secrets & Environment ----
+.env
+.env.*
+!.env.example
+
+# ---- Dependencies ----
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# ---- Build & Output ----
+dist/
+build/
+out/
+target/
+*.class
+*.jar
+
+# ---- Logs & Temp ----
+*.log
+logs/
+*.tmp
+*.temp
+*.cache
+*.bak
+
+# ---- OS Generated Files ----
+.DS_Store
+Thumbs.db
+*~
+
+# ---- IDE & Editor Settings ----
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.iml
+*.swp
+
+# ---- Test & Coverage ----
+coverage/
+.nyc_output/
+.pytest_cache/
+.coverage
+htmlcov/
