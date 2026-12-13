@@ -1,0 +1,253 @@
+{
+  "www.cnn.com": [
+    "www.cnn.com",
+    "www.us.cnn.com",
+    "www.edition.cnn.com",
+    "www.amp.cnn.com",
+    "www.money.cnn.com",
+    "www.thelead.blogs.cnn.com",
+    "www.security.blogs.cnn.com",
+    "www.news.blogs.cnn.com",
+    "www.whitehouse.blogs.cnn.com",
+    "www.globalpublicsquare.blogs.cnn.com",
+    "www.politicalticker.blogs.cnn.com",
+    "www.amanpour.blogs.cnn.com",
+    "www.religion.blogs.cnn.com"
+  ],
+  "www.nytimes.com": [
+    "www.nytimes.com",
+    "www.mobile.nytimes.com",
+    "www.dealbook.nytimes.com",
+    "www.takingnote.blogs.nytimes.com",
+    "www.cityroom.blogs.nytimes.com",
+    "www.thecaucus.blogs.nytimes.com",
+    "www.campaignstops.blogs.nytimes.com",
+    "www.fivethirtyeight.blogs.nytimes.com"
+  ],
+  "www.pewresearch.org": [
+    "www.pewresearch.org",
+    "www.pewglobal.org",
+    "www.people-press.org",
+    "www.pewsocialtrends.org",
+    "www.pewinternet.org",
+    "www.pewforum.org",
+    "www.journalism.org"
+  ],
+  "www.reuters.com": [
+    "www.reuters.com",
+    "www.ca.reuters.com",
+    "www.in.reuters.com",
+    "www.uk.reuters.com",
+    "www.af.reuters.com",
+    "www.widerimage.reuters.com"
+  ],
+  "www.wsj.com": [
+    "www.wsj.com",
+    "www.blogs.wsj.com",
+    "www.online.wsj.com",
+    "www.on.wsj.com"
+  ],
+  "www.foxnews.com": [
+    "www.foxnews.com",
+    "www.insider.foxnews.com",
+    "www.foxbusiness.com",
+    "www.smallbusiness.foxbusiness.com"
+  ],
+  "www.nbcnews.com": [
+    "www.nbcnews.com",
+    "www.usnews.nbcnews.com",
+    "www.openchannel.nbcnews.com",
+    "www.nbcpolitics.nbcnews.com"
+  ],
+  "www.cbsnews.com": [
+    "www.cbsnews.com",
+    "www.washington.cbslocal.com",
+    "www.sanfrancisco.cbslocal.com",
+    "www.philadelphia.cbslocal.com"
+  ],
+  "www.washingtontimes.com": [
+    "www.washingtontimes.com",
+    "www.washingtontimes.com:443",
+    "www.communities.washingtontimes.com",
+    "www.amp.washingtontimes.com"
+  ],
+  "www.time.com": [
+    "www.time.com",
+    "www.swampland.time.com",
+    "www.science.time.com",
+    "www.world.time.com"
+  ],
+  "www.yahoo.com": [
+    "www.yahoo.com",
+    "www.news.yahoo.com",
+    "www.ca.news.yahoo.com",
+    "www.finance.yahoo.com"
+  ],
+  "www.mrc.org": [
+    "www.mrc.org",
+    "www.mrctv.org",
+    "www.newsbusters.org",
+    "www.cnsnews.com"
+  ],
+  "www.realclearpolitics.com": [
+    "www.realclearpolitics.com",
+    "www.realclearmarkets.com",
+    "www.realclearinvestigations.com",
+    "www.realclearenergy.org"
+  ],
+  "www.nypost.com": [
+    "www.nypost.com",
+    "www.newyorkpost.com",
+    "www.pagesix.com"
+  ],
+  "www.nymag.com": [
+    "www.nymag.com",
+    "www.thecut.com",
+    "www.vulture.com"
+  ],
+  "www.bbc.com": [
+    "www.bbc.com",
+    "www.bbc.co.uk",
+    "www.bbcearth.com"
+  ],
+  "www.bloomberg.com": [
+    "www.bloomberg.com",
+    "www.bloombergview.com",
+    "www.news.bloomberglaw.com"
+  ],
+  "www.businessinsider.com": [
+    "www.businessinsider.com",
+    "www.markets.businessinsider.com",
+    "www.thisisinsider.com"
+  ],
+  "www.deseret.com": [
+    "www.deseret.com",
+    "www.deseretnews.com",
+    "www.national.deseretnews.com"
+  ],
+  "www.huffingtonpost.com": [
+    "www.huffingtonpost.com",
+    "www.projects.huffingtonpost.com",
+    "www.data.huffingtonpost.com",
+    "www.highline.huffingtonpost.com"
+  ],
+  "www.propublica.org": [
+    "www.propublica.org",
+    "www.projects.propublica.org",
+    "www.features.propublica.org"
+  ],
+  "www.usatoday.com": [
+    "www.usatoday.com",
+    "www.college.usatoday.com",
+    "www.worldcup.usatoday.com"
+  ],
+  "www.aljazeera.com": [
+    "www.aljazeera.com",
+    "www.america.aljazeera.com"
+  ],
+  "www.ajc.com": [
+    "www.ajc.com",
+    "www.politics.blog.ajc.com"
+  ],
+  "www.theatlantic.com": [
+    "www.theatlantic.com",
+    "www.theatlanticwire.com"
+  ],
+  "www.buzzfeed.com": [
+    "www.buzzfeed.com",
+    "www.buzzfeednews.com"
+  ],
+  "www.cbn.com": [
+    "www.cbn.com",
+    "www1.cbn.com"
+  ],
+  "www.commercialappeal.com": [
+    "www.commercialappeal.com",
+    "www.601.commercialappeal.com"
+  ],
+  "www.dailycaller.com": [
+    "www.dailycaller.com",
+    "www.amp.dailycaller.com"
+  ],
+  "www.thedispatch.com": [
+    "www.thedispatch.com",
+    "www.factcheck.thedispatch.com"
+  ],
+  "www.edweek.org": [
+    "www.edweek.org",
+    "www.mobile.edweek.org",
+    "www.blogs.edweek.org"
+  ],
+  "www.espn.com": [
+    "www.espn.com",
+    "www.espn.go.com"
+  ],
+  "www.fivethirtyeight.com": [
+    "www.fivethirtyeight.com",
+    "www.projects.fivethirtyeight.com"
+  ],
+  "www.gallup.com": [
+    "www.gallup.com",
+    "www.news.gallup.com"
+  ],
+  "www.heritage.org": [
+    "www.heritage.org",
+    "www.dailysignal.com"
+  ],
+  "www.hotair.com": [
+    "www.hotair.com",
+    "www.beta.hotair.com"
+  ],
+  "www.ibtimes.com": [
+    "www.ibtimes.com",
+    "www.ibtimes.co.in"
+  ],
+  "www.ijr.com": [
+    "www.ijr.com",
+    "www.ijr.org"
+  ],
+  "www.jezebel.com": [
+    "www.jezebel.com",
+    "www.theslot.jezebel.com"
+  ],
+  "www.latimes.com": [
+    "www.latimes.com",
+    "www.latimesblogs.latimes.com"
+  ],
+  "www.lifehacker.com": [
+    "www.lifehacker.com",
+    "www.vitals.lifehacker.com"
+  ],
+  "www.medium.com": [
+    "www.medium.com",
+    "www.onezero.medium.com"
+  ],
+  "www.newsmax.com": [
+    "www.newsmax.com",
+    "www.newsmaxworld.com"
+  ],
+  "www.npr.org": [
+    "www.npr.org",
+    "www.apps.npr.org"
+  ],
+  "www.reason.com": [
+    "www.reason.com",
+    "www.reason.org"
+  ],
+  "www.scientificamerican.com": [
+    "www.scientificamerican.com",
+    "www.blogs.scientificamerican.com"
+  ],
+  "www.townhall.com": [
+    "www.townhall.com",
+    "www.finance.townhall.com"
+  ],
+  "www.vice.com": [
+    "www.vice.com",
+    "www.news.vice.com"
+  ],
+  "www.whitehouse.gov": [
+    "www.whitehouse.gov",
+    "www.obamawhitehouse.archives.gov"
+  ]
+}
