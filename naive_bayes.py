@@ -34,15 +34,15 @@ if __name__ == "__main__":
     articles = get_articles()
     random_split = get_random_split()
     media_split = get_media_split()
-    section = "title"
-    counts = articlesToCounts(articles, random_split[0], section)
+    section = "content"
+    counts = articlesToCounts(articles, media_split[0], section)
     correctCount = 0
     totalCount = 0
-    for id in random_split[2]:
+    for id in media_split[2]:
         totalCount += 1
         if NaiveBayesBias(articles[id][section], counts) == articles[id]["bias"]:
             correctCount += 1
     print("Correct: " + str(correctCount))
     print("Total: " + str(totalCount))
-    print("Percentage: " + str(int((100 * correctCount / totalCount))) + "%")
+    print("Percentage: " + str(round((100 * correctCount / totalCount))) + "%")
     pass
