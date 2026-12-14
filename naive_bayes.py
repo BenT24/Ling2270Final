@@ -1,4 +1,5 @@
 from data_processing import *
+import math
 
 # Creatures a bag of words counts dictionary based on a given section of an article, like the title or the text
 def articlesToCounts(articles, section):
