@@ -4,9 +4,10 @@ import math
 # Creatures a bag of words counts dictionary based on a given section of an article, like the title or the text
 def articlesToCounts(articles, section):
     counts = {0: {}, 1: {}, 2: {}}
-    for article in articles:
-        bias = articles[bias] # check that this returns int and not string
-        for word in cleanString(articles[section]).split():
+    for id in articles:
+        article = articles[id]
+        bias = int(article["bias"])
+        for word in cleanString(article[section]).split():
             if word in counts[bias]:
                 counts[bias][word] += 1
             else:
@@ -33,4 +34,8 @@ if __name__ == "__main__":
     articles = get_articles()
     random_split = get_random_split()
     media_split = get_media_split()
+    example = "h3RItB64L3M3HjmD"
+    #print(articles[example])
+    counts = articlesToCounts(articles, "title")
+    print(counts[0])
     pass
