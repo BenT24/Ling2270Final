@@ -2,9 +2,9 @@ from data_processing import *
 import math
 
 # Creatures a bag of words counts dictionary based on a given section of an article, like the title or the text
-def articlesToCounts(articles, section):
+def articlesToCounts(articles, trainingIDs, section):
     counts = {0: {}, 1: {}, 2: {}}
-    for id in articles:
+    for id in trainingIDs:
         article = articles[id]
         bias = int(article["bias"])
         for word in cleanString(article[section]).split():
@@ -18,8 +18,8 @@ def articlesToCounts(articles, section):
 # returns most likely bias using Naive Bayes' with add-1 smoothing
 def NaiveBayesBias(sectionText, counts):
     text = cleanString(sectionText).split()
-    sumCounts = {bias: sum(counts[bias].keys()) for bias in counts}
-    lenCounts = {bias: len(counts[bias].keys()) for bias in counts}
+    sumCounts = {bias: sum(counts[bias].values()) for bias in counts}
+    lenCounts = {bias: len(counts[bias].values()) for bias in counts}
     probabilities = {}
     for bias in counts:
         probabilities[bias] = 0
@@ -34,8 +34,15 @@ if __name__ == "__main__":
     articles = get_articles()
     random_split = get_random_split()
     media_split = get_media_split()
-    example = "h3RItB64L3M3HjmD"
-    #print(articles[example])
-    counts = articlesToCounts(articles, "title")
-    print(counts[0])
+    section = "title"
+    counts = articlesToCounts(articles, random_split[0], section)
+    correctCount = 0
+    totalCount = 0
+    for id in random_split[2]:
+        totalCount += 1
+        if NaiveBayesBias(articles[id][section], counts) == articles[id]["bias"]:
+            correctCount += 1
+    print("Correct: " + str(correctCount))
+    print("Total: " + str(totalCount))
+    print("Percentage: " + str(int((100 * correctCount / totalCount))) + "%")
     pass
