@@ -6,6 +6,7 @@ import fasttext
 from data_processing import *
 from training import train_model, evaluate
 from utils import calculate_article_weights
+from ablations import apply_ablations, ABLATION_METHODS
 
 
 # create a dataset (list of tuples) of articles represented by their average fastText
@@ -15,7 +16,7 @@ def create_dataset_fasttext(articles, article_IDs, section, ft, weights=None):
 
     for article_ID in article_IDs:
         article = articles[article_ID]
-        words = cleanString(article[section] or "").split()
+        words = cleanString(article[section]).split()
         summed_vectors = torch.zeros(ft.get_dimension())
 
         for word in words:
@@ -59,6 +60,8 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=["random", "media"], default="media")
     parser.add_argument("--weighting", choices=["none", "outlet", "sqrt_outlet"],
                         default="sqrt_outlet")
+    parser.add_argument("--ablations", nargs="*", default=[], choices=ABLATION_METHODS)
+    parser.add_argument("--words", nargs="*", default=[])
     parser.add_argument("--hidden_size", type=int, default=10)
     parser.add_argument("--dropout", type=float, default=0.0)
     parser.add_argument("--lr", type=float, default=0.001)
@@ -72,7 +75,7 @@ if __name__ == "__main__":
     random.seed(args.random_seed)
     torch.manual_seed(args.random_seed)
 
-    articles = get_articles()
+    articles = apply_ablations(get_articles(), args.section, args.ablations, args.words)
     get_split = get_media_split if args.split == "media" else get_random_split
     training_IDs, validation_IDs, testing_IDs = get_split()
     weights = calculate_article_weights(articles, training_IDs, method=args.weighting)
