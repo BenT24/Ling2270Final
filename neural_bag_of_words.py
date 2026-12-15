@@ -2,30 +2,26 @@ import torch
 import torch.nn as nn
 import argparse
 import random
+import fasttext
 from data_processing import *
 from training import train_model, evaluate
-from utils import *
+from utils import calculate_article_weights
 
 
-# create a dataset (list of tuples) of articles represented by their GloVe embeddings,
-# political bias labels, and weights
-def create_dataset_glove(articles, article_IDs, section, word2vector, weights=None):
+# create a dataset (list of tuples) of articles represented by their average fastText
+# embeddings, political bias labels, and weights
+def create_dataset_fasttext(articles, article_IDs, section, ft, weights=None):
     dataset = []
-    zero_vector = torch.zeros_like(next(iter(word2vector.values())))
 
     for article_ID in article_IDs:
         article = articles[article_ID]
         words = cleanString(article[section] or "").split()
+        summed_vectors = torch.zeros(ft.get_dimension())
 
-        vectors = []
         for word in words:
-            if word in word2vector:
-                vectors.append(word2vector[word])
-
-        if len(vectors) > 0:
-            tensor_features = torch.stack(vectors).mean(dim=0)
-        else:
-            tensor_features = zero_vector
+            summed_vectors += torch.from_numpy(ft.get_word_vector(word))
+        if len(words) > 0:
+            summed_vectors /= len(words)
 
         tensor_label = torch.tensor(article["bias"], dtype=torch.long)
 
@@ -36,7 +32,7 @@ def create_dataset_glove(articles, article_IDs, section, word2vector, weights=No
 
         tensor_weight = torch.tensor(weight, dtype=torch.float32)
 
-        dataset.append(({"vectors": tensor_features}, tensor_label, tensor_weight))
+        dataset.append(({"vectors": summed_vectors}, tensor_label, tensor_weight))
 
     return dataset
 
@@ -58,7 +54,7 @@ class NBOW(nn.Module):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--glove", default="data/glove.2024.wikigiga.50d.txt")
+    parser.add_argument("--fasttext", default="data/cc.en.300.bin")
     parser.add_argument("--section", default="content_original")
     parser.add_argument("--split", choices=["random", "media"], default="media")
     parser.add_argument("--weighting", choices=["none", "outlet", "sqrt_outlet"],
@@ -81,10 +77,13 @@ if __name__ == "__main__":
     training_IDs, validation_IDs, testing_IDs = get_split()
     weights = calculate_article_weights(articles, training_IDs, method=args.weighting)
 
-    word2vector = load_glove(args.glove)
-    embedding_dim = len(next(iter(word2vector.values())))
-    training_set = create_dataset_glove(articles, training_IDs, args.section, word2vector, weights)
-    validation_set = create_dataset_glove(articles, validation_IDs, args.section, word2vector)
+    print("Loading FastText model...")
+    ft = fasttext.load_model(args.fasttext)
+    embedding_dim = ft.get_dimension()
+
+    print("Creating training and validation datasets...")
+    training_set = create_dataset_fasttext(articles, training_IDs, args.section, ft, weights)
+    validation_set = create_dataset_fasttext(articles, validation_IDs, args.section, ft)
 
     model = NBOW(embedding_dim, args.hidden_size, args.dropout)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
@@ -92,7 +91,7 @@ if __name__ == "__main__":
                         batch_size=args.batch_size, patience=args.patience)
 
     if args.eval_on_test:
-        testing_set = create_dataset_glove(articles, testing_IDs, args.section, word2vector)
+        testing_set = create_dataset_fasttext(articles, testing_IDs, args.section, ft)
         loss, accuracy = evaluate(model, testing_set)
         print(f"Test loss {loss:.4f} | Test accuracy {accuracy:.2%}")
 

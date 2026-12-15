@@ -44,3 +44,7 @@ coverage/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# ---- Pretrained FastText embeddings ----
+*.bin
+*.bin.gz
