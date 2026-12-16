@@ -15,6 +15,9 @@ bert_gpu = BertModel.from_pretrained('bert-base-uncased').to(device=device)
 text = "It was the best of times, it was the worst of times."
 encoded_input = tokenizer(text, return_tensors='pt')
 
-for i in range(100):
+# To use the GPU, we also must move the data to the GPU.
+for key in encoded_input:
+  encoded_input[key] = encoded_input[key].to(device=device)
 
-  output = bert(**encoded_input)
+for i in range(100):
+  output = bert_gpu(**encoded_input)
