@@ -10,7 +10,7 @@ tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
 
 bert = BertModel.from_pretrained('bert-base-uncased')
 
-#bert_gpu = BertModel.from_pretrained('bert-base-uncased').to(device=device)
+bert_gpu = BertModel.from_pretrained('bert-base-uncased').to(device=device)
 
 text = "It was the best of times, it was the worst of times."
 encoded_input = tokenizer(text, return_tensors='pt')
