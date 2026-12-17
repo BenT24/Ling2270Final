@@ -1,136 +1,122 @@
 import spacy
+import argparse
+import json
+import os
+from data_processing import *
+
 nlp = spacy.load('en_core_web_sm')
 
-# TODO: what should the masks be?
-# e.g. entity_types = {"PERSON": "<PERSON_TAG>", "ORG": "<ORG_TAG>"}
-ABLATION_METHODS = [
-    "mask_person",
-    "mask_org",
-    "mask_location",
-    "remove_entities",
-    "keep_entities_only",
-    "keep_entities_with_gaps",
-    "mask_words",
-    "remove_words",
-    "keep_words_only"
-]
+ENTITY_TAGS = {
+    "PERSON": "PERSON_TAG",
+    "ORG": "ORGANIZATION_TAG",
+    "GPE": "GEOPOLITICAL_ENTITY_TAG",
+    "LOC": "LOCATION_TAG",
+}
 
-
-# named entity ablations
-def ablate_entities(text, entity_types, mode):
+# takes in text, the types of entities to ablate, and an ablation mode. It then performs the ablations.
+def ablate_entities(text, operation, entity_types):
     doc = nlp(text)
     entities = [ent for ent in doc.ents if ent.label_ in entity_types]
 
-    if mode == "mask":
+    if operation == "mask":
         for ent in reversed(entities):
-            text = (text[:ent.start_char] + entity_types[ent.label_] + text[ent.end_char:])
+            text = (text[:ent.start_char] + ENTITY_TAGS[ent.label_] + text[ent.end_char:])
 
-    elif mode == "remove":
-        for ent in reversed(entities):
-            text = (text[:ent.start_char] + text[ent.end_char:])
-
-    elif mode == "keep_entities_only":
+    elif operation == "keep_only":
         text = " ".join(ent.text for ent in entities)
 
-    elif mode == "keep_entities_with_gaps":
+    elif operation == "keep_only_with_gaps":
         new_text = []
         prev_end = 0
         for ent in entities:
             gap_length = ent.start - prev_end
-            new_text.append(get_gap_size(gap_length))
+            new_text.append(get_gap_tag(gap_length))
             new_text.append(ent.text)
             prev_end = ent.end
-        new_text.append(get_gap_size(len(doc) - prev_end))
+        new_text.append(get_gap_tag(len(doc) - prev_end))
         text = " ".join(new_text)
 
     return text
 
-
-# TODO: what are reasonable lengths for each category?
-# categorize the number of tokens separating entities
-def get_gap_size(length):
-    if length == 0:
-        return "<NO_GAP>"
-    elif length < 5:
-        return "<SMALL_GAP>"
-    elif length < 10:
-        return "<MEDIUM_GAP>"
-    elif length < 20:
-        return "<LARGE_GAP>"
-    else:
-        return "<HUMONGOUS_GAP>"
-
-
 # ablate specific user-provided words
-def ablate_words(text, words, mode):
+def ablate_words(text, operation, words):
     doc = nlp.make_doc(text)
-    words = {word.lower() for word in words}
+    words = [word.lower() for word in words]
     tokens = [token for token in doc if token.text.lower() in words]
 
-    if mode == "mask":
+    if operation == "mask":
         for token in reversed(tokens):
-            text = (text[:token.idx] + "<WORD_TAG>" + text[token.idx + len(token.text):])
+            text = (text[:token.idx] + "WORD_TAG" + text[token.idx + len(token.text):])
 
-    elif mode == "remove":
-        for token in reversed(tokens):
-            text = text[:token.idx] + text[token.idx + len(token.text):]
-
-    elif mode == "keep_words_only":
+    elif operation == "keep_only":
         text = " ".join(token.text for token in tokens)
 
+    elif operation == "keep_only_with_gaps":
+        new_text = []
+        prev_end = 0
+        for token in tokens:
+            gap_lengh = token.i - prev_end
+            new_text.append(get_gap_tag(gap_lengh))
+            new_text.append(token.text)
+            prev_end = token.i + 1
+        new_text.append(get_gap_tag(len(doc) - prev_end))
+        text = " ".join(new_text)
     return text
 
+# categorize the number of tokens separating entities
+def get_gap_tag(length):
+    if length == 0:
+        return "NO_GAP"
+    elif length < 5:
+        return "SMALL_GAP"
+    elif length < 20:
+        return "MEDIUM_GAP"
+    elif length < 100:
+        return "LARGE_GAP"
+    else:
+        return "HUMONGOUS_GAP"
 
-# apply selected ablations (in the list methods) to the articles
-def apply_ablations(articles, section, methods, words=None):
-    if not methods:
-        return articles
+# apply selected ablations to the article
+# ablation args is one of the following: either 
+# ["title_only"]
+# ["entities", "mask"/"keep_only/"keep_only_with_gaps", *ENTITY_LABELS]
+# ["words", "mask"/"keep_only/"keep_only_with_gaps", *WORDS]
+def apply_ablations(article, ablation_args):
+    if not ablation_args:
+        return article
 
-    entity_types = {}  # only for masking
-    entity_mode = "mask"
-    word_mode = None
+    mode = ablation_args[0]
+    
+    text = article["content"]
 
-    for method in methods:
-        if method == "mask_person":
-            entity_types["PERSON"] = "<PERSON_TAG>"
-        elif method == "mask_org":
-            entity_types["ORG"] = "<ORGANIZATION_TAG>"
-        elif method == "mask_location":
-            entity_types["GPE"] = "<LOCATION_TAG>"
-            entity_types["LOC"] = "<LOCATION_TAG>"
+    new_article = article.copy()
+    if mode == "title_only":
+        text = article["title"]
+    elif mode == "entities":
+        text = ablate_entities(text, ablation_args[1], ablation_args[2:])
+    elif mode == "words":
+        text = ablate_words(text, ablation_args[1], ablation_args[2:])
 
-        elif method == "remove_entities":
-            entity_mode = "remove"
-        elif method == "keep_entities_only":
-            entity_mode = "keep_entities_only"
-        elif method == "keep_entities_with_gaps":
-            entity_mode = "keep_entities_with_gaps"
+    new_article["content"] = text
 
-        elif method == "mask_words":
-            word_mode = "mask"
-        elif method == "remove_words":
-            word_mode = "remove"
-        elif method == "keep_words_only":
-            word_mode = "keep_words_only"
+    return new_article
 
-    # for removal and extraction, use all supported entity types
-    if entity_mode != "mask":
-        if entity_types:
-            raise ValueError("Cannot combine entity masking with removal or extraction.")
-        entity_types = {"PERSON", "ORG", "GPE", "LOC"}
+# run this to create a folder with name ablation_name in data/jsons/ that has all the ablated jsons
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ablation_args", nargs="*")
+    parser.add_argument("--ablation_name")
+    args = parser.parse_args()
 
-    new_articles = {}
+    articles = get_articles()
+    
+    dir_path = "data/jsons/" + args.ablation_name
+    os.makedirs(dir_path)
 
+    counter = 0
     for article_ID, article in articles.items():
-        new_article = article.copy()
-        text = article[section]
-
-        if entity_types:
-            text = ablate_entities(text, entity_types, entity_mode)
-        if word_mode:
-            text = ablate_words(text, words, word_mode)
-
-        new_article[section] = text
-        new_articles[article_ID] = new_article
-
-    return new_articles
+        with open(dir_path + "/" + article_ID + ".json", "w", encoding="utf-8") as file:
+            json.dump(apply_ablations(article, args.ablation_args), file, indent=2)
+        counter += 1
+        if counter % 200 == 0:
+            print(str(counter) + " articles ablated so far")

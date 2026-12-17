@@ -1,13 +1,15 @@
 from data_processing import *
+from ablations import apply_ablations
 import math
+import argparse
 
 # Creatures a bag of words counts dictionary based on a given section of an article, like the title or the text
-def articlesToCounts(articles, trainingIDs, text_section="content"):
+def articlesToCounts(articles, trainingIDs):
     counts = {0: {}, 1: {}, 2: {}}
     for id in trainingIDs:
         article = articles[id]
         bias = article["bias"]
-        for word in cleanString(article[text_section]).split():
+        for word in cleanString(article["content"]).split():
             if word in counts[bias]:
                 counts[bias][word] += 1
             else:
@@ -16,8 +18,8 @@ def articlesToCounts(articles, trainingIDs, text_section="content"):
 
 # Given the text from a section of an article and the counts for that section over all of the articles,
 # returns most likely bias using Naive Bayes' with add-alpha smoothing, and adjustable priors
-def NaiveBayesBias(article, sumCounts, vocab, counts, alpha, priors={0: 1/3, 1: 1/3, 2: 1/3}, text_section="content"):
-    text = cleanString(article[text_section]).split()
+def NaiveBayesBias(article, sumCounts, vocab, counts, alpha, priors={0: 1/3, 1: 1/3, 2: 1/3}):
+    text = cleanString(article["content"]).split()
     
 
     probabilities = {}
@@ -44,7 +46,7 @@ def compute_and_print_results(articles, split):
             vocab.add(word)
 
     # tuning hyperperameter alpha
-    starting_term = 2
+    starting_term = 4
     scale_factor = 0.5
     alpha_scores = {}
     for i in range(11):
@@ -75,7 +77,12 @@ def compute_and_print_results(articles, split):
 
 
 if __name__ == "__main__":
-    articles = get_articles()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ablation_name")
+    args = parser.parse_args()
+
+    articles = get_articles(args.ablation_name)
+
     random_split = get_random_split()
     media_split = get_media_split()
 

@@ -6,7 +6,7 @@ import fasttext
 from data_processing import *
 from training import train_model, evaluate
 from utils import calculate_article_weights
-from ablations import apply_ablations, ABLATION_METHODS
+from ablations import apply_ablations
 
 
 # create a dataset (list of tuples) of articles represented by their average fastText
@@ -56,35 +56,36 @@ class NBOW(nn.Module):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--fasttext", default="data/cc.en.300.bin")
-    parser.add_argument("--section", default="content_original")
+    parser.add_argument("--section", default="content")
     parser.add_argument("--split", choices=["random", "media"], default="media")
     parser.add_argument("--weighting", choices=["none", "outlet", "sqrt_outlet"],
                         default="sqrt_outlet")
-    parser.add_argument("--ablations", nargs="*", default=[], choices=ABLATION_METHODS)
-    parser.add_argument("--words", nargs="*", default=[])
+    parser.add_argument("--ablation_name")
     parser.add_argument("--hidden_size", type=int, default=10)
     parser.add_argument("--dropout", type=float, default=0.0)
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--n_epochs", type=int, default=20)
     parser.add_argument("--batch_size", type=int, default=1)
     parser.add_argument("--patience", type=int, default=5)
-    parser.add_argument("--random_seed", type=int, default=42)
-    parser.add_argument("--eval_on_test", action="store_true")
+    parser.add_argument("--random_seed", type=int, default=43)
     args = parser.parse_args()
 
     random.seed(args.random_seed)
     torch.manual_seed(args.random_seed)
 
-    articles = apply_ablations(get_articles(), args.section, args.ablations, args.words)
-    get_split = get_media_split if args.split == "media" else get_random_split
-    training_IDs, validation_IDs, testing_IDs = get_split()
+    articles = get_articles(args.ablation_name)
+    if args.split == "media":
+        training_IDs, validation_IDs, testing_IDs = get_media_split()
+    else:
+        training_IDs, validation_IDs, testing_IDs = get_random_split()
+
     weights = calculate_article_weights(articles, training_IDs, method=args.weighting)
 
-    print("Loading FastText model...")
+    print("Loading FastText model")
     ft = fasttext.load_model(args.fasttext)
     embedding_dim = ft.get_dimension()
 
-    print("Creating training and validation datasets...")
+    print("Creating training and validation datasets")
     training_set = create_dataset_fasttext(articles, training_IDs, args.section, ft, weights)
     validation_set = create_dataset_fasttext(articles, validation_IDs, args.section, ft)
 
@@ -93,8 +94,7 @@ if __name__ == "__main__":
     model = train_model(model, training_set, validation_set, optimizer, args.n_epochs,
                         batch_size=args.batch_size, patience=args.patience)
 
-    if args.eval_on_test:
-        testing_set = create_dataset_fasttext(articles, testing_IDs, args.section, ft)
-        loss, accuracy = evaluate(model, testing_set)
-        print(f"Test loss {loss:.4f} | Test accuracy {accuracy:.2%}")
+    testing_set = create_dataset_fasttext(articles, testing_IDs, args.section, ft)
+    loss, accuracy = evaluate(model, testing_set)
+    print(f"Test loss {loss:.4f} Test accuracy {accuracy:.2%}")
 

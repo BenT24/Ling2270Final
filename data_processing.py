@@ -11,12 +11,15 @@ SPLIT = {
         
 # match article IDs to their source outlets
 # Outputs: dictionary with IDs as keys and data as articles
-def get_articles():
+def get_articles(ablation_name=None):
     articles = {}
-
-    for filename in os.listdir("data/jsons"):
+    if ablation_name:
+        path = "data/jsons/" + ablation_name 
+    else:
+        path = "data/jsons/"
+    for filename in os.listdir(path):
         if filename.endswith(".json"):
-            with open("data/jsons/" + filename, "r", encoding="utf-8") as file:
+            with open(path + "/" + filename, "r", encoding="utf-8") as file:
                 data = json.load(file)        
                 articles[data["ID"]] = data
     
@@ -116,9 +119,9 @@ def get_media_split():
     return media_split
 
 
-# removes everything but alphanumeric characters and spaces, then sets everything to lower case
+# removes everything but alphanumeric characters, hyphens, and spaces, then sets everything to lower case
 def cleanString(text):
-    text = re.sub(r'[^a-zA-Z0-9\s]', '', text)
+    text = re.sub(r'[^a-zA-Z0-9_\s]', '', text)
     return text.lower()
 
 # running this files regenerates media and random splits

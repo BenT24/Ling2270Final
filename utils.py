@@ -12,8 +12,9 @@ def create_identifier_url_dictionary():
         data = json.load(file)
 
         for identifier_url in data:
-            for url in data[identifier_url]:
-                identifier_urls[url] = identifier_url
+            if not identifier_url.startswith("_"):
+                for url in data[identifier_url]:
+                    identifier_urls[url] = identifier_url
 
     return identifier_urls
 
@@ -41,12 +42,10 @@ def calculate_article_weights(articles, article_IDs, method="sqrt_outlet"):
     outlet_counts = {}
     weights = {}
 
-    # count number of articles per outlet
     for article_ID in article_IDs:
         outlet_ID = articles[article_ID]["outlet_ID"]
         outlet_counts[outlet_ID] = outlet_counts.get(outlet_ID, 0) + 1
 
-    # calculate individual article weights
     for article_ID in article_IDs:
         outlet_ID = articles[article_ID]["outlet_ID"]
         count = outlet_counts[outlet_ID]

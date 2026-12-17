@@ -48,3 +48,7 @@ htmlcov/
 # ---- Pretrained FastText embeddings ----
 *.bin
 *.bin.gz
+data/jsons
+.venv*/
+__pycache__/
+*.pyc
