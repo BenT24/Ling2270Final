@@ -121,6 +121,7 @@ def cleanString(text):
     text = re.sub(r'[^a-zA-Z0-9\s]', '', text)
     return text.lower()
 
+# running this files regenerates media and random splits
 if __name__ == "__main__":
     if input("WOULD YOU LIKE TO REGENERATE MEDIA AND RANDOM TRAINING/VAlIDATION/TESTING SPLITS? (y/n): ") == "y":
         print("GENERATING SPLITS...")

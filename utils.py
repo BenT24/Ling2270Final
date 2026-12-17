@@ -68,21 +68,19 @@ def calculate_article_weights(articles, article_IDs, method="sqrt_outlet"):
 
 
 # load pretrained GloVe embeddings into a dictionary
-# def load_glove(filepath):
-#     word2vector = {}
-#
-#     with open(filepath, "r", encoding="utf-8") as file:
-#         for line in file:
-#             line_list = line.strip().split()
-#
-#             word = line_list[0]
-#             vector = [float(x) for x in line_list[1:]]
-#
-#             word2vector[word] = torch.tensor(vector)
-#
-#     return word2vector
+def load_glove(filepath):
+    word2vector = {}
+    with open(filepath, "r", encoding="utf-8") as file:
+        for line in file:
+            line_list = line.strip().split()
+            word = line_list[0]
+            vector = [float(x) for x in line_list[1:]]
 
+            word2vector[word] = torch.tensor(vector)
 
+    return word2vector
+
+# Used for running the utility functions above
 if __name__ == "__main__":
-    append_outlet_IDs_to_JSON()
+    pass
 
