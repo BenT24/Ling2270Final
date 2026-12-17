@@ -92,6 +92,8 @@ def apply_ablations(article, ablation_args):
     new_article = article.copy()
     if mode == "title_only":
         text = article["title"]
+    elif mode == "topic_only":
+        text = article["topic"]
     elif mode == "entities":
         text = ablate_entities(text, ablation_args[1], ablation_args[2:])
     elif mode == "words":
