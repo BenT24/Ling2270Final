@@ -1,8 +1,8 @@
 # Ling2270Final
 Quick Start:\
-To run this code, you need to have python 3.12 installed and also torch, fasttext-wheel, and spacy (with en_core_web_sm) python packages.\
+To run this code, you need to have python 3.12 installed and also torch, fasttext-wheel, and spacy (with en_core_web_sm) python packages.
 
-NOTE: Ablations will have to be regenerated on each device as the individual ablation folders are not pushed to the repo.\
+NOTE: Ablations will have to be regenerated on each device as the individual ablation folders are not pushed to the repo.
 
 What running each file does:\
 ablations - generates new files with "content" being the ablated or changed version of the text. Uses spacy library to do so. Does not need to be run for each mode, only when generating new ablations.\
